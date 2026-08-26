@@ -6,7 +6,7 @@
     {
       "id": 0,
       "title": "Student Seminar on Online Algorithms",
-      "date": "Fri, Aug 21",
+      "date": "Wed, Aug 19",
       "description": "A student seminar introducing Online Algorithms and discussing Multi-Option Ski Rental Problem's optimal e competitive algorithm. All the proofs and bounds, while same as Yongho Shin et.al. (2023), were rederived and reworked for pedological reasons.",
       "resources": [
         {"name": "Slides", "label": "PDF", "link": "meeting-0/student-semminar.pdf"},
