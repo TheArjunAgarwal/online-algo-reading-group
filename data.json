@@ -1,0 +1,17 @@
+{
+  "groupTitle": "Online Algorithms Reading Group",
+  "sessionTime": "Saturdays, 5:30 PM",
+  "sessionVenue": "TBD",
+  "meetings": [
+    {
+      "id": 0,
+      "title": "Student Seminar on Online Algorithms",
+      "date": "Fri, Aug 21",
+      "description": "A student seminar introducing Online Algorithms and discussing Multi-Option Ski Rental Problem's optimal e competitive algorithm. All the proofs and bounds, while same as Yongho Shin et.al. (2023), were rederived and reworked for pedological reasons.",
+      "resources": [
+        {"name": "Slides", "label": "PDF", "link": "meeting-0/student-semminar.pdf"},
+        {"name": "Paper", "label": "Arxiv", "link": "https://arxiv.org/abs/2302.06832"}
+      ]
+    }
+  ]
+}

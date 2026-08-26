@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Algorithms Reading Group</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1 id="group-title">Reading Group Data loading...</h1>
+    </header>
+
+    <main>
+        <h2>General Information</h2>
+
+        <ul>
+            <li><b>Time</b>: <span id="session-time">TBD</span></li>
+            <li><b>Venue</b>: <span id="session-venue">TBD</span></li>
+        </ul>
+
+        <p>
+           Online Algorithms is a subfield of algorithms that deals with settings where decisions are to be made under uncertainty. While classical algorithms tends to deal with the case where everything about input is known, in many real-world scenarios, this is not the case. There is uncertainty due to incomplete information, changing environments or unpredictable events. We might look at Learning-Augmented or Stochastic Optimization algorithms towards the end.
+        </p>
+        <p>
+           The rough pre-reqs should be algorithms and probability, although you could probably pick most of it on the way.
+        </p>
+        <p>
+           We'll be following Rahul Vaze's Online Algorithms (atleast initially).
+        </p>
+
+        <h2>Meetings</h2>
+
+        <div id="meeting-list"></div>
+    </main>
+</div>
+
+<script>
+async function loadMeetings() {
+    try {
+        const response = await fetch("data.json");
+        const data = await response.json();
+
+        document.getElementById("group-title").textContent = data.groupTitle;
+        document.getElementById("session-time").textContent = data.sessionTime || "TBD";
+        document.getElementById("session-venue").textContent = data.sessionVenue || "TBD";
+
+        const list = document.getElementById("meeting-list");
+
+        data.meetings.forEach(meeting => {
+            const resourceItems = meeting.resources.map(res =>
+                `<li>${res.name}: [<a href="${res.link}">${res.label}</a>]</li>`
+            ).join("");
+
+            list.insertAdjacentHTML("beforeend", `
+                <div class="meeting-card" id="meeting-${meeting.id}">
+                    <div class="meeting-title">
+                        Meeting ${meeting.id}: ${meeting.title}
+                        <button
+                            class="permalink"
+                            data-id="meeting-${meeting.id}"
+                            title="Copy link"
+                        >
+                            🔗
+                        </button>
+                    </div>
+
+                    <div class="meta">${meeting.date}</div>
+
+                    ${meeting.description
+                        ? `<p class="meeting-description">${meeting.description}</p>`
+                        : ""
+                    }
+
+                    <span class="section-label">Resources</span>
+                    <ul>${resourceItems}</ul>
+                </div>
+            `);
+        });
+
+        // Scroll to hash after content loads
+        if (window.location.hash) {
+            const target = document.querySelector(window.location.hash);
+
+            if (target) {
+                setTimeout(() => {
+                    target.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }, 50);
+            }
+        }
+
+    } catch (e) {
+        console.error("Error loading JSON:", e);
+    }
+}
+
+loadMeetings();
+
+document.addEventListener("click", async (e) => {
+
+    const btn = e.target.closest(".permalink");
+
+    if (!btn) return;
+
+    e.preventDefault();
+
+    const id = btn.dataset.id;
+
+    const url = `${location.origin}${location.pathname}#${id}`;
+
+    try {
+        await navigator.clipboard.writeText(url);
+
+        history.replaceState(null, "", "#" + id);
+
+        document.getElementById(id).scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        const old = btn.textContent;
+        btn.textContent = "✅";
+
+        setTimeout(() => {
+            btn.textContent = old;
+        }, 1200);
+
+    } catch (err) {
+        console.error(err);
+    }
+});
+</script>
+
+</body>
+</html>
