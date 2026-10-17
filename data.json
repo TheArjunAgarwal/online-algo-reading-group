@@ -12,6 +12,24 @@
         {"name": "Slides", "label": "PDF", "link": "meeting-0/student-semminar.pdf"},
         {"name": "Paper", "label": "Arxiv", "link": "https://arxiv.org/abs/2302.06832"}
       ]
+    },
+    {
+      "id": 1,
+      "title": "Meet 1: Introduction, Ski-Rental Problem",
+      "date": "Sat, September 5",
+      "description": "We discuss the motivations and definitions for Online Algorithms as well as talk about the classical Ski-Rental problem in some detail (as well as some learning or prediction augmented variants).",
+      "resources": [
+        {"name": "Slides", "label": "PDF", "link": "meeting-1/meet-1.pdf"}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Meet 2: List Access, Paging and Metrical Task Systems",
+      "date": "Sat, October 17",
+      "description": "We discuss some of the oldest problems in online algorithms: List Access and Paging and then generalize them into the abstract problem of metrical task systems.",
+      "resources": [
+        {"name": "Slides", "label": "PDF", "link": "meeting-2/meet-2.pdf"}
+      ]
     }
   ]
 }
